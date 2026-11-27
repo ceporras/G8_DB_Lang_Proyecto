@@ -668,8 +668,23 @@ CREATE OR REPLACE PROCEDURE SP_ELIMINAR_CLIENTE (
                 RAISE;
             END IF;
 END;
-/
- 
+
+CREATE OR REPLACE FUNCTION FN_LOGIN_CLIENTE (
+    p_correo IN CLIENTE_TB.CORREO%TYPE,
+    p_contrasenna IN CLIENTE_TB.CONTRASENNA%TYPE
+) RETURN SYS_REFCURSOR AS
+    v_cursor SYS_REFCURSOR;
+BEGIN
+    OPEN v_cursor FOR
+        SELECT ID_CLIENTE, NOMBRE, CORREO
+        FROM CLIENTE_TB
+        WHERE UPPER(TRIM(CORREO)) = UPPER(TRIM(p_correo))
+          AND CONTRASENNA = p_contrasenna;
+
+    RETURN v_cursor;
+END FN_LOGIN_CLIENTE;
+
+
 ---------------
 --Procedimientos almacenados
 --Tabla ORDEN_TB
