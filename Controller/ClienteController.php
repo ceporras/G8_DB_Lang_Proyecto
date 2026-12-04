@@ -2,7 +2,7 @@
 
 include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Model/ClienteModel.php';
 
-//include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Controller/UtilitarioController.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Controller/UtilitarioController.php';
 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
@@ -32,18 +32,18 @@ if (isset($_POST["btnIniciarSesion"])) {
         if ($datos) {
 
             $_SESSION["ID_Cliente"] =
-                $datos["ID_Cliente"];
+                $datos["ID_CLIENTE"];
 
             $_SESSION["Nombre"] =
-                $datos["Nombre"]
+                $datos["NOMBRE"]
                 . " "
                 . $datos["ApellidoPaterno"];
 
             $_SESSION["Correo"] =
-                $datos["Correo"];
+                $datos["CORREO"];
 
             $_SESSION["ID_Rol"] =
-                $datos["ID_Rol"];
+                $datos["ID_ROL"];
 
             header(
                 "Location: ../View/index.php"
@@ -193,7 +193,7 @@ if (isset($_POST["btnRecuperarAcceso"])) {
 
                 $rutaPlantilla =
                     $_SERVER['DOCUMENT_ROOT']
-                    . '/WebCS_G6_Proyecto/' . 'View/templates/' . 'Recuperacion.html';
+                    . '/G8_DB_Lang_Proyecto/' . 'View/templates/' . 'Recuperacion.html';
 
                 if (!file_exists($rutaPlantilla)) {
 
@@ -258,12 +258,12 @@ if (isset($_POST["btnRecuperarAcceso"])) {
 }
 
 
-
+*/
 if (isset($_POST["btnSalir"])) {
 
     CerrarSesion();
 }
-
+/*
 
 function GetClientesCtrl()
 {

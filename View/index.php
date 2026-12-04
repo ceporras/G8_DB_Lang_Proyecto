@@ -6,8 +6,12 @@ include_once $_SERVER['DOCUMENT_ROOT']
 include_once $_SERVER['DOCUMENT_ROOT']
     . '/G8_DB_Lang_Proyecto/View/IntLayout.php';
 
-include_once $_SERVER['DOCUMENT_ROOT']
-    . '/G8_DB_Lang_Proyecto/Controller/PeliculaController.php';
+include_once $_SERVER['DOCUMENT_ROOT']    . '/G8_DB_Lang_Proyecto/Controller/PeliculaController.php';
+
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+
 
 $idGenero = filter_input(
     INPUT_GET,
@@ -19,9 +23,8 @@ if ($idGenero === null || $idGenero === false) {
     $idGenero = 0;
 }
 
-$peliculas = ConsultarPeliculasPorGenero(
-    $idGenero
-);
+$peliculas = ConsultarPeliculasPorGenero($idGenero);
+var_dump($peliculas);
 
 function EscaparInicio($valor)
 {
@@ -120,8 +123,8 @@ function EscaparInicio($valor)
     </a>
 
     <a
-        href="?idGenero=1#cartelera"
-        class="btn btn-filtro <?= $idGenero == 1 ? 'active' : '' ?>"
+        href="?idGenero=21#cartelera"
+        class="btn btn-filtro <?= $idGenero == 21 ? 'active' : '' ?>"
     >
         Acción
     </a>
@@ -160,16 +163,16 @@ function EscaparInicio($valor)
 
                     <?php
                     $idPelicula =
-                        (int) ($pelicula['ID_Pelicula'] ?? 0);
+                        (int) ($pelicula['ID_PELICULA'] ?? 0);
 
                     $titulo =
-                        $pelicula['Titulo'] ?? 'Película';
+                        $pelicula['TITULO'] ?? 'Película';
 
                     $poster =
-                        $pelicula['URLPoster'] ?? '';
+                        $pelicula['URLPOSTER'] ?? '';
 
                     $sinopsis =
-                        trim($pelicula['Sinopsis'] ?? '');
+                        trim($pelicula['SINOPSIS'] ?? '');
 
                     $genero =
                         $pelicula['Genero']

@@ -1,7 +1,7 @@
 <?php
 
-include_once $_SERVER['DOCUMENT_ROOT'] . '/WebCS_G6_Proyecto/Model/OrdenModel.php';
-include_once $_SERVER['DOCUMENT_ROOT'] . '/WebCS_G6_Proyecto/Model/PeliculaModel.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Model/OrdenModel.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Model/PeliculaModel.php';
 
 if (session_status() == PHP_SESSION_NONE) {
     session_start();

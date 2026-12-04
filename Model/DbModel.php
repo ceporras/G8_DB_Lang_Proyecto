@@ -71,7 +71,7 @@ function CloseDB($conn, $stid = null)
     }
 
 
-//function test(){
+/*function test(){
 $conn = null;
 $stid = null;
     try{
@@ -93,7 +93,7 @@ $stid = null;
 
     }finally{
         CloseDB($conn, $stid);
-    }
+    }*/
 
     
 //}

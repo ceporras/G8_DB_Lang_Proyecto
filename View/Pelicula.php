@@ -13,8 +13,8 @@ include_once $_SERVER['DOCUMENT_ROOT']
 if (isset($_GET['id_pelicula'])) {
 
     $ID_Pelicula = (int) $_GET['id_pelicula'];
-    $pelicula = getPelicula($ID_Pelicula)->fetch_assoc();
-    $funciones = getFuncionesByPelicula($ID_Pelicula);
+    $pelicula = getPelicula($ID_Pelicula);
+    //$funciones = getFuncionesByPelicula($ID_Pelicula);
 } else {
     //si el URL no tiene ID de pelicula, no puedo estar aqui
     header("Location: ../View/index.php");
@@ -48,21 +48,21 @@ if (isset($_GET['id_pelicula'])) {
             <div class="row">
                 <!-- Movie Information -->
                 <div class="col-md-4 mb-4">
-                    <img src="<?= htmlspecialchars($pelicula['URLPoster']) ?>"
-                        alt="<?= htmlspecialchars($pelicula['Titulo']) ?>"
+                    <img src="<?= htmlspecialchars($pelicula['URLPOSTER']) ?>"
+                        alt="<?= htmlspecialchars($pelicula['TITULO']) ?>"
                         class="img-fluid rounded shadow">
                 </div>
 
                 <div class="col-md-8">
-                    <h1><?= htmlspecialchars($pelicula['Titulo']) ?></h1>
+                    <h1><?= htmlspecialchars($pelicula['TITULO']) ?></h1>
 
                     <p class="lead">
-                        <?= htmlspecialchars($pelicula['Sinopsis']) ?>
+                        <?= htmlspecialchars($pelicula['SINOPSIS']) ?>
                     </p>
 
                     <div class="mb-4">
                         <span class="badge bg-warning text-dark">Acción</span>
-                        <span class="badge bg-secondary"><?= FormatDuracion($pelicula['Duracion']) ?></span>
+                        <span class="badge bg-secondary"><?= FormatDuracion($pelicula['DURACION']) ?></span>
                         <span class="badge bg-danger">+13</span>
                     </div>
 

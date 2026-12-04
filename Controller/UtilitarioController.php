@@ -1,7 +1,6 @@
 <?php
 
-include_once $_SERVER['DOCUMENT_ROOT']
-    . '/WebCS_G6_Proyecto/Model/UtilModel.php';
+include_once $_SERVER['DOCUMENT_ROOT']    . '/G8_DB_Lang_Proyecto/Model/DbModel.php';
 
 function GenerarContrasenna()
 {
@@ -16,15 +15,15 @@ function GenerarContrasenna()
     return $contrasenna;
 }
 
-function EnviarCorreo($asunto, $contenido, $destinatario)
+/*function EnviarCorreo($asunto, $contenido, $destinatario)
 {
     try {
 
         require_once $_SERVER['DOCUMENT_ROOT']
-            . '/WebCS_G6_Proyecto/PHPMailer/src/PHPMailer.php';
+            . '/G8_DB_Lang_Proyecto/PHPMailer/src/PHPMailer.php';
 
         require_once $_SERVER['DOCUMENT_ROOT']
-            . '/WebCS_G6_Proyecto/PHPMailer/src/SMTP.php';
+            . '/G8_DB_Lang_Proyecto/PHPMailer/src/SMTP.php';
 
         $correoSalida = "goldenframecinemacr@gmail.com";
         $contrasennaSalida = "agahhzcyxvzhxmwk";
@@ -58,10 +57,10 @@ function EnviarCorreo($asunto, $contenido, $destinatario)
 
     } catch (Exception $e) {
 
-        AddError($e, "EnviarCorreo");
+        //AddError($e, "EnviarCorreo");
         return false;
     }
-}
+}*/
 
 function CerrarSesion()
 {
@@ -72,7 +71,7 @@ function CerrarSesion()
     session_destroy();
 
     header(
-        "Location: /WebCS_G6_Proyecto/View/IniciarSesion.php"
+        "Location: /G8_DB_Lang_Proyecto/View/IniciarSesion.php"
     );
     exit();
 }

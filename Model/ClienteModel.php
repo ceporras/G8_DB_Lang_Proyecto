@@ -30,6 +30,15 @@ function IniciarSesionModel($correo, $contrasenna)
 
         // Returns associative array of the client row, or null if credentials are invalid
         $datos = oci_fetch_array($cursor, OCI_ASSOC + OCI_RETURN_NULLS);
+        
+        //DEBUG
+        //echo '<pre>';
+        //var_dump($datos);
+        //echo '</pre>';
+        //die();
+
+
+
         return $datos ?: null;
 
     } catch (Exception $e) {

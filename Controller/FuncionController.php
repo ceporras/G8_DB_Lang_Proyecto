@@ -1,7 +1,7 @@
 <?php
 
 require_once $_SERVER['DOCUMENT_ROOT']
-    . '/WebCS_G6_Proyecto/Model/FuncionModel.php';
+    . '/G8_DB_Lang_Proyecto/Model/FuncionModel.php';
 
 
 function responderJson($exito, $mensaje, $datos = null, $codigo = 200)

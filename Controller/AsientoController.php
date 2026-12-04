@@ -1,7 +1,7 @@
 <?php
 
 include_once $_SERVER['DOCUMENT_ROOT']
-    . '/WebCS_G6_Proyecto/Model/AsientoModel.php';
+    . '/G8_DB_Lang_Proyecto/Model/AsientoModel.php';
 
 function ObtenerAsientosController()
 {
@@ -48,7 +48,7 @@ function ProcesarAsientoController()
     }
 
     header(
-        'Location: /WebCS_G6_Proyecto/View/AdmAsientos.php'
+        'Location: /G8_DB_Lang_Proyecto/View/AdmAsientos.php'
     );
 
     exit;

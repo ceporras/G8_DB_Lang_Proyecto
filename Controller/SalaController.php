@@ -1,7 +1,7 @@
 <?php
 
 include_once $_SERVER['DOCUMENT_ROOT']
-    . '/WebCS_G6_Proyecto/Model/SalaModel.php';
+    . '/G8_DB_Lang_Proyecto/Model/SalaModel.php';
 
 function ObtenerSalasController()
 {
@@ -48,7 +48,7 @@ function ProcesarSalaController()
     }
 
     header(
-        'Location: /WebCS_G6_Proyecto/View/AdmSalas.php'
+        'Location: /G8_DB_Lang_Proyecto/View/AdmSalas.php'
     );
     exit;
 }

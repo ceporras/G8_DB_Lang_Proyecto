@@ -88,6 +88,7 @@ function Navbar()
                     //mostrar solo logueado
                     if (isset($_SESSION["ID_Cliente"])) {
                         //mostrar solo admin
+                        
                         if ($_SESSION["ID_Rol"]==1) {
                     echo '
                     <li class="nav-item dropdown">

@@ -1,7 +1,7 @@
 <?php
 
 include_once $_SERVER['DOCUMENT_ROOT']
-    . '/WebCS_G6_Proyecto/Model/CineModel.php';
+    . '/G8_DB_Lang_Proyecto/Model/CineModel.php';
 
 function ConsultarCinesController()
 {
@@ -59,7 +59,7 @@ if (isset($_POST['btnRegistrarCine'])) {
     }
 
     header(
-        'Location: /WebCS_G6_Proyecto/View/AdmCines.php'
+        'Location: /G8_DB_Lang_Proyecto/View/AdmCines.php'
     );
     exit;
 }
@@ -118,7 +118,7 @@ if (isset($_POST['btnActualizarCine'])) {
     }
 
     header(
-        'Location: /WebCS_G6_Proyecto/View/AdmCines.php'
+        'Location: /G8_DB_Lang_Proyecto/View/AdmCines.php'
     );
     exit;
 }
@@ -153,7 +153,7 @@ if (isset($_POST['btnEliminarCine'])) {
     }
 
     header(
-        'Location: /WebCS_G6_Proyecto/View/AdmCines.php'
+        'Location: /G8_DB_Lang_Proyecto/View/AdmCines.php'
     );
     exit;
 }

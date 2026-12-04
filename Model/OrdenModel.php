@@ -1,6 +1,6 @@
 <?php
 
-include_once $_SERVER['DOCUMENT_ROOT'] . '/WebCS_G6_Proyecto/Model/UtilModel.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Model/DbModel.php';
 
 function AddOrden($ID_Cliente, $ID_Promocion, $Estado, $cantidadEntradas, $Subtotal, $Descuento, $Total)
 {

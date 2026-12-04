@@ -1,6 +1,6 @@
 <?php
 
-include_once $_SERVER['DOCUMENT_ROOT'] . '/WebCS_G6_Proyecto/Model/UtilModel.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Model/DbModel.php';
 
 function getFuncionesByPelicula($ID_Pelicula)
 {
@@ -11,23 +11,46 @@ function getFuncionesByPelicula($ID_Pelicula)
         CloseDB($conn);
         return $result;
     } catch (Exception $e) {
-        addLog(timestamp(), "ERROR", "AddOrden", $e);
         return false;
     }
 }
 
 function getPelicula($ID_Pelicula)
 {
+    $conn = null;
+    $stid = null;
+    $cursor = null;
+
     try {
 
         $conn = OpenDB();
-        $sql = "CALL spGetPelicula('$ID_Pelicula')";
-        $result = mysqli_query($conn, $sql);
-        CloseDB($conn);
-        return $result;
+        $sql = "BEGIN :cursor := FN_GET_PELICULA_ID(:ID_Pelicula); END;";
+        $stid = oci_parse($conn, $sql);
+        $cursor = oci_new_cursor($conn);
+        oci_bind_by_name($stid, ':cursor', $cursor, -1, OCI_B_CURSOR);
+        oci_bind_by_name($stid, ':ID_Pelicula', $ID_Pelicula);
+
+        if (!oci_execute($stid)) {
+            $e = oci_error($stid);
+            throw new Exception($e['message']);
+        }
+
+        if (!oci_execute($cursor)) {
+            $e = oci_error($cursor);
+            throw new Exception($e['message']);
+        }
+
+        $datos = oci_fetch_array($cursor, OCI_ASSOC + OCI_RETURN_NULLS);
+
+        return $datos ?: null;
+
     } catch (Exception $e) {
-        addLog(timestamp(), "ERROR", "AddOrden", $e);
         return false;
+    } finally {
+        if ($cursor) {
+            oci_free_statement($cursor);
+        }
+        CloseDB($conn, $stid);
     }
 }
 
@@ -55,7 +78,6 @@ function ConsultarGenerosModel()
 
         return $generos;
     } catch (Exception $e) {
-        addLog(timestamp(), "ERROR", "ConsultarGenerosModel", $e);
         return false;
     } finally {
         CloseDB($conn);
@@ -82,7 +104,6 @@ function ConsultarGeneroPorIdModel($idGenero)
 
         return $genero;
     } catch (Exception $e) {
-        addLog(timestamp(), "ERROR", "AddOConsultarGeneroPorIdModelrden", $e);
         return false;
     } finally {
         CloseDB($conn);
@@ -456,48 +477,54 @@ function ConsultarPeliculasInicioModel()
     }
 }
 
-
+//FN_GETALL_PELICULA_GENERO
 function ConsultarPeliculasPorGeneroModel($idGenero)
 {
-    $conn = OpenDB();
     $peliculas = [];
 
     try {
-        $stmt = $conn->prepare(
-            "CALL spGetPeliculasPorGenero(?)"
-        );
+        $conn = OpenDB();
+        $sql = "BEGIN :cursor := FN_GETALL_PELICULA_GENERO(:idGenero); END;";
+        $stid = oci_parse($conn, $sql);
+        $cursor = oci_new_cursor($conn);
 
-        $stmt->bind_param(
-            "i",
-            $idGenero
-        );
+        oci_bind_by_name($stid, ':cursor', $cursor, -1, OCI_B_CURSOR);
+        oci_bind_by_name($stid, ':idGenero', $idGenero);
 
-        $stmt->execute();
 
-        $resultado = $stmt->get_result();
-
-        while ($fila = $resultado->fetch_assoc()) {
-            $peliculas[] = $fila;
+        if (!oci_execute($stid)) {
+            $e = oci_error($stid);
+            throw new Exception($e['message']);
         }
 
-        $resultado->free();
-        $stmt->close();
+        if (!oci_execute($cursor)) {
+            $e = oci_error($cursor);
+            throw new Exception($e['message']);
+        }
+        
+        while (($row = oci_fetch_array($cursor, OCI_ASSOC + OCI_RETURN_NULLS)) !== false) {
+            $peliculas[] = $row;
+        }
 
-        LimpiarResultadosPendientes($conn);
+        
 
-        return $peliculas;
+        //LimpiarResultadosPendientes($conn);
+        //DEBUG
+        echo '<pre>';
+        var_dump($peliculas);
+        echo '</pre>';
+        //die();
+
+        return !empty($peliculas) ? $peliculas : null;
+
 
     } catch (Exception $e) {
-        addLog(
-            timestamp(),
-            "ERROR",
-            "ConsultarPeliculasPorGeneroModel",
-            $e
-        );
-
         return false;
 
     } finally {
-        CloseDB($conn);
+        if ($cursor) {
+            oci_free_statement($cursor);
+        }
+        CloseDB($conn, $stid);
     }
 }

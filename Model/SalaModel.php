@@ -1,7 +1,7 @@
 <?php
 
 include_once $_SERVER['DOCUMENT_ROOT']
-    . '/WebCS_G6_Proyecto/Model/utilModel.php';
+    . '/G8_DB_Lang_Proyecto/Model/DbModel.php';
 
 /**
  * Limpia resultados pendientes después de ejecutar
