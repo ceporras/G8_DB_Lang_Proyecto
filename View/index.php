@@ -24,7 +24,6 @@ if ($idGenero === null || $idGenero === false) {
 }
 
 $peliculas = ConsultarPeliculasPorGenero($idGenero);
-var_dump($peliculas);
 
 function EscaparInicio($valor)
 {

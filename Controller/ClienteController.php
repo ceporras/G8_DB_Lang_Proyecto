@@ -263,7 +263,7 @@ if (isset($_POST["btnSalir"])) {
 
     CerrarSesion();
 }
-/*
+
 
 function GetClientesCtrl()
 {
@@ -596,4 +596,3 @@ if (
     echo json_encode($resultado);
     exit;
 }
-*/

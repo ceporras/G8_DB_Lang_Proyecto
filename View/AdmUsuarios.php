@@ -75,7 +75,6 @@ $usuarios = GetClientesCtrl();
                                     <th>Apellidos</th>
                                     <th>Correo</th>
                                     <th>Teléfono</th>
-                                    <th>Estado</th>
                                     <th>Rol</th>
                                     <th class="text-center">Acciones</th>
                                 </tr>
@@ -89,51 +88,37 @@ $usuarios = GetClientesCtrl();
 
                                         <td>
                                             <strong>
-                                                #<?= htmlspecialchars($usuario['ID_Cliente']) ?>
+                                                #<?= htmlspecialchars($usuario['ID_CLIENTE']) ?>
                                             </strong>
                                         </td>
 
                                         <td>
-                                            <?= htmlspecialchars($usuario['Nombre']) ?>
+                                            <?= htmlspecialchars($usuario['NOMBRE']) ?>
                                         </td>
 
                                         <td>
                                             <?= htmlspecialchars(
-                                                $usuario['ApellidoPaterno'] . ' ' .
-                                                    $usuario['ApellidoMaterno']
+                                                $usuario['APELLIDOPATERNO'] . ' ' .
+                                                    $usuario['APELLIDOMATERNO']
                                             ) ?>
                                         </td>
 
                                         <td>
-                                            <a href="mailto:<?= htmlspecialchars($usuario['Correo']) ?>"
+                                            <a href="mailto:<?= htmlspecialchars($usuario['CORREO']) ?>"
                                                 class="text-decoration-none">
-                                                <?= htmlspecialchars($usuario['Correo']) ?>
+                                                <?= htmlspecialchars($usuario['CORREO']) ?>
                                             </a>
                                         </td>
 
                                         <td>
-                                            <?= htmlspecialchars($usuario['Telefono']) ?>
+                                            <?= htmlspecialchars($usuario['TELEFONO']) ?>
                                         </td>
 
-                                        <td>
-                                            <?php if ((int)$usuario['Estado'] === 1): ?>
 
-                                                <span class="badge bg-success">
-                                                    Activo
-                                                </span>
-
-                                            <?php else: ?>
-
-                                                <span class="badge bg-danger">
-                                                    Inactivo
-                                                </span>
-
-                                            <?php endif; ?>
-                                        </td>
 
                                         <td>
                                             <span class="badge bg-info text-dark">
-                                                <?= htmlspecialchars($usuario['Rol']) ?>
+                                                <?= htmlspecialchars($usuario['ROL']) ?>
                                             </span>
                                         </td>
 
@@ -144,7 +129,7 @@ $usuarios = GetClientesCtrl();
                                                     type="button"
                                                     name="EditarUsuario"
                                                     class="btn btn-sm btn-warning btn-editarCliente"
-                                                    data-id="<?= htmlspecialchars($usuario['ID_Cliente']) ?>">
+                                                    data-id="<?= htmlspecialchars($usuario['ID_CLIENTE']) ?>">
                                                     Editar
                                                 </button>
 
@@ -152,7 +137,7 @@ $usuarios = GetClientesCtrl();
                                                 <button
                                                     type="button" name="btnBorrarCliente"
                                                     class="btn btn-sm btn-danger btn-eliminarCliente"
-                                                    data-id="<?= htmlspecialchars($usuario['ID_Cliente']) ?>">
+                                                    data-id="<?= htmlspecialchars($usuario['ID_CLIENTE']) ?>">
                                                     Eliminar
                                                 </button>
 

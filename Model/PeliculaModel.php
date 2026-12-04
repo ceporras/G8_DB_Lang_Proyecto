@@ -510,10 +510,10 @@ function ConsultarPeliculasPorGeneroModel($idGenero)
 
         //LimpiarResultadosPendientes($conn);
         //DEBUG
-        echo '<pre>';
+        /*echo '<pre>';
         var_dump($peliculas);
         echo '</pre>';
-        //die();
+        die();*/
 
         return !empty($peliculas) ? $peliculas : null;
 

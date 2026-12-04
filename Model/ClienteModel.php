@@ -1,4 +1,4 @@
-<?php
+ <?php
 include_once $_SERVER['DOCUMENT_ROOT'] . '/G8_DB_Lang_Proyecto/Model/DbModel.php';
 
 function IniciarSesionModel($correo, $contrasenna)
@@ -10,7 +10,7 @@ function IniciarSesionModel($correo, $contrasenna)
     try {
         $conn = OpenDB();
 
-        $sql = "BEGIN :cursor := FN_LOGIN_CLIENTE(:correo, :contrasenna); END;";
+        $sql = "BEGIN :cursor := PKG_CLIENTES.FN_LOGIN_CLIENTE(:correo, :contrasenna); END;";
         $stid = oci_parse($conn, $sql);
         $cursor = oci_new_cursor($conn);
 
@@ -28,14 +28,14 @@ function IniciarSesionModel($correo, $contrasenna)
             throw new Exception($e['message']);
         }
 
-        // Returns associative array of the client row, or null if credentials are invalid
+        
         $datos = oci_fetch_array($cursor, OCI_ASSOC + OCI_RETURN_NULLS);
         
         //DEBUG
-        //echo '<pre>';
-        //var_dump($datos);
-        //echo '</pre>';
-        //die();
+        /*echo '<pre>';
+        var_dump($datos);
+        echo '</pre>';
+        die();*/
 
 
 
@@ -52,7 +52,7 @@ function IniciarSesionModel($correo, $contrasenna)
 }
 
 
-/*
+
 function ValidarCorreoModel($correo)
 {
     try {
@@ -130,23 +130,50 @@ function RegistrarUsuarioModel(
 
 function GetClientes()
 {
+    $conn = null;
+    $stid = null;
+    $cursor = null;
+    $datos = [];
+
     try {
         $conn = OpenDB();
-        $sql = "CALL sp_GetClientes()";
-        $response = $conn->query($sql);
 
-        $datos = [];
-        while ($fila = $response->fetch_assoc()) {
-            $datos[] = $fila;
+        $sql = "BEGIN PKG_CLIENTES.SP_CONSULTAR_CLIENTE(:cursor); END;";
+        $stid = oci_parse($conn, $sql);
+        $cursor = oci_new_cursor($conn);
+
+        oci_bind_by_name($stid, ':cursor', $cursor, -1, OCI_B_CURSOR);
+        
+        if (!oci_execute($stid)) {
+            $e = oci_error($stid);
+            throw new Exception($e['message']);
         }
 
-        CloseDB($conn);
-        return $datos;
+        if (!oci_execute($cursor)) {
+            $e = oci_error($cursor);
+            throw new Exception($e['message']);
+        }
+
+        while (($row = oci_fetch_array($cursor, OCI_ASSOC + OCI_RETURN_NULLS)) !== false) {
+            $datos[] = $row;
+        }
+        
+        /*echo '<pre>';
+        var_dump($datos);
+        echo '</pre>';
+        die();*/
+
+        return $datos ?: null;
+
     } catch (Exception $e) {
-        addLog(timestamp(), "ERROR", "GetClientes", $e);
+        return false;
+    } finally {
+        if ($cursor) {
+            oci_free_statement($cursor);
+        }
+        CloseDB($conn, $stid);
     }
 }
-
 
 
 function GetClienteById($ID_Cliente)
@@ -359,4 +386,4 @@ function UpdatePassword($ID_Cliente, $Password)
             "message" => "No se pudo actualizar la contraseña."
         ];
     }
-}*/
+}
