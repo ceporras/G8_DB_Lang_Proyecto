@@ -1,3 +1,4 @@
+
 -- ============================================================
 -- PAQUETE 01: PKG_CLIENTES
 -- Descripcion: Gestion de clientes: registro, consulta, actualizacion, eliminacion y autenticacion.
